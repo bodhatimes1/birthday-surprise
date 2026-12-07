@@ -38,7 +38,49 @@
 .reveal-ready{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}.reveal-ready.is-visible{opacity:1;transform:translateY(0)}
 .confetti-piece{position:fixed;z-index:99;top:-18px;width:9px;height:14px;pointer-events:none;border-radius:2px;animation:confettiFall var(--duration) linear forwards}
 @media(prefers-reduced-motion:reduce){.hero>div:first-child,.hero .art,.candles i:before,.wish{animation:none!important}.reveal-ready{opacity:1;transform:none;transition:none}.note,.btn,.wish,.share{transition:none}}
-\n</style>
+\n
+/* Premium finish: warm champagne accents, depth, and refined details */
+:root{--gold:#e8c98e;--pink:#e87979;--green:#102f2b;--cream:#f7f2e8}
+body{background:radial-gradient(ellipse at 12% 8%,#28534a 0,transparent 34%),radial-gradient(ellipse at 88% 42%,#1c4940 0,transparent 36%),#102f2b}
+.top{position:sticky;top:0;z-index:50;background:#102f2be8;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid #e8c98e35}
+.brand b{color:var(--gold);text-shadow:0 0 18px #e8c98e55}
+.music-btn{border-color:#e8c98e70;color:#f7f2e8;transition:all .25s ease}
+.music-btn:hover{border-color:var(--gold);background:#e8c98e18;transform:translateY(-1px)}
+.hero{position:relative}
+.hero:before{content:"";position:absolute;width:36vw;height:36vw;max-width:460px;max-height:460px;border:1px solid #e8c98e18;border-radius:50%;right:10%;top:13%;pointer-events:none;box-shadow:0 0 0 22px #e8c98e08,0 0 0 46px #e8c98e05}
+.eyebrow{color:var(--gold);letter-spacing:.27em}
+.hero h1{ text-shadow:0 8px 40px #061c1860}
+.hero h1 em,.section h2 em,.letter h2 em{color:#e8a0a0}
+.cta{border-color:var(--gold)}
+.cta span{color:var(--gold)}
+.art svg{filter:drop-shadow(0 28px 38px #061c1845)}
+.bottom{border-color:#e8c98e35;color:#c5c9bd}
+.section{background:linear-gradient(135deg,#f7f2e8,#e9e4d8);position:relative}
+.section:after{content:"✦";position:absolute;right:7%;top:9%;font-size:25px;color:#d2b477;opacity:.65}
+.note{border:1px solid #ffffff90;box-shadow:0 20px 45px #183c3520}
+.note:nth-child(2){background:linear-gradient(145deg,#e87979,#c96670)}
+.note:nth-child(3){background:linear-gradient(145deg,#dce5dc,#c7d5c9)}
+.letter-wrap{background:radial-gradient(circle at 90% 10%,#f4f1e8 0,transparent 28%),#dce5dc}
+.letter{border:1px solid #d9cdb7;position:relative;box-shadow:0 30px 80px #123c3518}
+.letter:before{content:"✳";position:absolute;right:28px;top:22px;color:#d2b477;font-size:24px}
+.btn,.share{background:linear-gradient(135deg,#123c35,#1d5146);box-shadow:3px 3px 0 #d5b778;border:1px solid #d5b77840}
+.btn:hover,.share:hover{background:linear-gradient(135deg,#1d5146,#286557)}
+.cake-section{background:radial-gradient(ellipse at 72% 48%,#28564a 0,transparent 42%),#102f2b}
+.cake-copy .eyebrow{color:var(--gold)}
+.wish{border-color:var(--gold);border-radius:3px;letter-spacing:.04em}
+.wish:hover{background:var(--gold);color:#102f2b}
+.cake{filter:drop-shadow(0 24px 28px #061c1845)}
+.plate{background:linear-gradient(180deg,#e8e4d8,#b9c3b6);box-shadow:0 10px 25px #061c1840}
+.closing{background:radial-gradient(ellipse at 50% 0%,#f4a1a0 0,transparent 55%),linear-gradient(145deg,#e87979,#d96f79)}
+.closing .eyebrow{color:#4a302d}
+.closing h2 em{color:#fff4df}
+.share{border-radius:3px}
+.foot{border-color:#123c3545}
+::selection{background:#e8c98e;color:#102f2b}
+@media(min-width:1000px){.hero{padding-left:8vw;padding-right:8vw}.section{padding-left:10vw;padding-right:10vw}.cake-section{padding-left:12vw;padding-right:12vw}}
+@media(max-width:760px){.hero:before{width:75vw;height:75vw;right:-8%;top:26%}.top{backdrop-filter:blur(12px)}.music-btn{padding:8px 10px;font-size:10px}.nav{font-size:9px}.section:after{right:8%;top:5%}}
+
+</style>
 </head>
 <body><main class="shell">
 <nav class="top"><a class="brand" href="#top"><b>✳</b> A LITTLE SURPRISE</a><div style="display:flex;align-items:center;gap:18px"><button class="music-btn" id="musicBtn" type="button" aria-pressed="false">♫ Play birthday tune</button><a class="nav" href="#wish">Make a wish <span>↗</span></a></div></nav>
