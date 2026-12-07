@@ -47,7 +47,7 @@
 <div class="bottom"><span>ONE MORE TRIP AROUND THE SUN</span><span>01 / A DAY TO CELEBRATE</span></div></section>
 <section class="section" id="memories"><div><p class="eyebrow">THE GOOD TIMES</p><h2>Every great story<br>deserves a <em>rewind.</em></h2><p class="section-copy" id="memoryMessage">A little collection of the laughter, adventures and friendship worth celebrating. Here's to many more memories ahead.</p></div><div class="wall"><div class="note"><span>✳</span><strong>THE<br>LAUGHTER</strong><small>the moments worth keeping</small></div><div class="note"><span>✦</span><strong>THE<br>ADVENTURES</strong><small>more stories ahead</small></div><div class="note"><span>♡</span><strong>THE<br>FRIENDSHIP</strong><small>always a reason to smile</small></div></div></section>
 <section class="letter-wrap"><div class="letter"><p class="eyebrow">A SMALL BIRTHDAY NOTE</p><h2>To <span id="letterName">you</span>,<br><em>with good wishes.</em></h2><p>Some things are better said with a little pause.</p><button class="btn" id="openLetter">Open the note ↗</button><div class="inside" id="inside"><p id="letterGreeting">Dear friend,</p><p id="letterBody">Wishing you a year filled with good health, genuine happiness, exciting opportunities and moments that make you proud. May every new chapter bring something wonderful, and may you always find reasons to laugh along the way.</p><p>Keep being you. Have a brilliant birthday!</p><p class="sign">With warm wishes ✳</p></div></div></section>
-<section class="cake-section" id="wish"><div class="cake-copy"><p class="eyebrow">THE MOST IMPORTANT PART</p><h2>Make a wish.<br><em>Make it count.</em></h2><p>Take a breath, think of something wonderful, then blow out the candles.</p><button class="wish" id="wishBtn">Blow out the candles ✦</button><p class="confirm" id="confirm" hidden>Wish sent into the universe. May it find its way to you.</p></div><div class="cake lit" id="cake"><div class="candles"><i></i><i></i><i></i></div><div class="topcake"><span class="drip"></span></div><div class="bodycake"></div><div class="plate"></div></div></section>
+<section class="cake-section" id="wish"><div class="cake-copy"><p class="eyebrow">THE MOST IMPORTANT PART</p><h2>Make a wish.<br><em>Make it count.</em></h2><p>Make a wish, then light the candles to start the celebration.</p><button class="wish" id="wishBtn">Light the candles ✦</button><p class="confirm" id="confirm" hidden>Let the celebration begin! May all your wishes come true.</p></div><div class="cake unlit" id="cake"><div class="candles"><i></i><i></i><i></i></div><div class="topcake"><span class="drip"></span></div><div class="bodycake"></div><div class="plate"></div></div></section>
 <section class="closing"><p class="eyebrow">HERE'S TO WHAT'S NEXT</p><h2>More joy.<br><em>More stories.</em><br>More you.</h2><p class="closing-copy" id="closingMessage">May the year ahead be your best one yet. Happy Birthday!</p><button class="share" id="shareBtn">Share this surprise ↗</button><div class="foot"><span>MADE WITH GOOD WISHES</span><span id="footerName">HAPPY BIRTHDAY</span></div></section>
 </main><script src="birthday-config.js">
 /* Scroll reveals and a small candle celebration */
@@ -105,11 +105,11 @@ document.getElementById('wishBtn').addEventListener('click',()=>{
 
 const c=window.BIRTHDAY_CONFIG||{};const set=(id,v)=>{if(v)document.getElementById(id).textContent=v};const name=c.name||'Your Friend';document.title='Happy Birthday '+name+' | A Little Surprise';set('personName',name);set('heroEyebrow','TODAY IS YOURS, '+name.toUpperCase());set('heroMessage',c.heroMessage);set('memoryMessage',c.memoryMessage);set('letterName',name);set('letterGreeting','Dear '+name+',');set('letterBody',c.letterMessage);set('closingMessage',(c.closingMessage||'May the year ahead be your best one yet.')+' Happy Birthday, '+name+'!');set('footerName','HAPPY BIRTHDAY, '+name.toUpperCase());document.getElementById('openLetter').addEventListener('click',()=>{const el=document.getElementById('inside');el.classList.toggle('show');document.getElementById('openLetter').textContent=el.classList.contains('show')?'Fold the note':'Open the note ↗'});document.getElementById('wishBtn').addEventListener('click',()=>{
  const cake=document.getElementById('cake'),button=document.getElementById('wishBtn');
- if(cake.classList.contains('unlit'))return;
+ if(!cake.classList.contains('unlit'))return;
  const rect=cake.getBoundingClientRect(),ox=rect.left+rect.width/2,oy=rect.top+rect.height*.28;
- cake.classList.add('unlit','celebrating');
+ cake.classList.remove('unlit');cake.classList.add('celebrating');
  document.getElementById('confirm').hidden=false;
- button.textContent='Wish sent! ✨';
+ button.textContent='Candles are glowing! ✨';
  const colors=['#e87979','#f2d18b','#fff8ed','#b9d5c2','#f4a6a6','#dce5dc'];
  for(let i=0;i<58;i++){
   const bit=document.createElement('i');bit.className='party-bit';
@@ -125,12 +125,6 @@ const c=window.BIRTHDAY_CONFIG||{};const set=(id,v)=>{if(v)document.getElementBy
   star.style.setProperty('--origin-x',(ox+(Math.random()-.5)*160)+'px');star.style.setProperty('--origin-y',(oy+(Math.random()-.5)*100)+'px');
   star.style.animationDelay=(Math.random()*.35)+'s';document.body.appendChild(star);
   star.addEventListener('animationend',()=>star.remove(),{once:true});
- }
- for(let i=0;i<7;i++){
-  const puff=document.createElement('i');puff.className='blow-smoke';
-  puff.style.setProperty('--origin-x',(ox+(Math.random()-.5)*70)+'px');puff.style.setProperty('--origin-y',(oy-10)+'px');
-  puff.style.setProperty('--sx',((Math.random()-.5)*65)+'px');document.body.appendChild(puff);
-  puff.addEventListener('animationend',()=>puff.remove(),{once:true});
  }
  setTimeout(()=>cake.classList.remove('celebrating'),1300);
 });document.getElementById('shareBtn').addEventListener('click',async()=>{try{if(navigator.share)await navigator.share({title:document.title,text:'A little birthday surprise!',url:location.href});else{await navigator.clipboard.writeText(location.href);document.getElementById('shareBtn').textContent='Link copied ✓'}}catch(e){}});</script></body></html>
