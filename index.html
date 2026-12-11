@@ -183,12 +183,33 @@ document.getElementById('wishBtn').addEventListener('click',()=>{
   osc.connect(gain);gain.connect(ctx.destination);osc.start(now);osc.stop(now+duration);
   active=[osc];timer=setTimeout(step,duration*1000+45);
  }
+ async function startMusic(){
+  if(playing)return true;
+  const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+  if(!AudioContextClass){button.textContent='Audio not supported';return false}
+  try{
+   ctx=new AudioContextClass();
+   await ctx.resume();
+   if(ctx.state!=='running')throw new Error('Playback needs a user gesture');
+   playing=true;index=0;button.textContent='Ⅱ Pause music';button.setAttribute('aria-pressed','true');step();
+   return true;
+  }catch(e){if(ctx){try{await ctx.close()}catch(_){}}ctx=null;playing=false;return false}
+ }
  button.addEventListener('click',async()=>{
   if(playing){stop();return}
-  const AudioContextClass=window.AudioContext||window.webkitAudioContext;
-  if(!AudioContextClass){button.textContent='Audio not supported';return}
-  try{ctx=new AudioContextClass();await ctx.resume();playing=true;index=0;button.textContent='Ⅱ Pause music';button.setAttribute('aria-pressed','true');step()}
-  catch(e){stop();button.textContent='Tap to play tune'}
+  const started=await startMusic();
+  if(!started)button.textContent='Tap to play tune';
+ });
+ // Try immediately when the page opens. If the browser blocks audio autoplay,
+ // the first tap anywhere on the page starts the tune.
+ startMusic().then(started=>{
+  if(started)return;
+  button.textContent='♫ Tap anywhere for music';
+  const firstTap=async(event)=>{
+   if(event.target.closest('#musicBtn'))return;
+   if(await startMusic())document.removeEventListener('pointerdown',firstTap);
+  };
+  document.addEventListener('pointerdown',firstTap);
  });
  window.addEventListener('pagehide',stop);
 })();
